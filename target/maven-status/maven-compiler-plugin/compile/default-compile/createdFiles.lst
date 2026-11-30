@@ -1,0 +1,15 @@
+com\carrinho\cupom\CupomValorFixo.class
+com\carrinho\frete\FreteStrategy.class
+com\carrinho\dominio\Produto.class
+com\carrinho\dominio\Carrinho.class
+com\carrinho\dominio\ItemCarrinho.class
+com\carrinho\frete\FreteGratis.class
+com\carrinho\frete\FreteSedex.class
+com\carrinho\cupom\Cupom.class
+com\carrinho\frete\FreteFactory$1.class
+com\carrinho\cupom\CupomPercentual.class
+com\carrinho\frete\FreteFactory.class
+com\carrinho\frete\FretePac.class
+com\carrinho\frete\RetiradaNaLoja.class
+com\carrinho\frete\TipoFrete.class
+com\carrinho\Main.class
