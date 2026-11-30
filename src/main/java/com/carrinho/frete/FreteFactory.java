@@ -6,10 +6,6 @@ package com.carrinho.frete;
  * sobre o enum {@link TipoFrete}, qual classe concreta instanciar.
  */
 public final class FreteFactory {
-
-    private FreteFactory() {
-    }
-
     public static FreteStrategy criar(TipoFrete tipo) {
         return switch (tipo) {
             case PAC -> new FretePac();

@@ -1,0 +1,75 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Carrinho {
+  - itens: List<ItemCarrinho>
+  - frete: FreteStrategy
+  - cupom: Cupom
+  + adicionarItem(produto: Produto, quantidade: int): void
+  + removerItem(produtoId: String): void
+  + alterarQuantidade(produtoId: String, quantidade: int): void
+  + definirFrete(frete: FreteStrategy): void
+  + aplicarCupom(cupom: Cupom): void
+  + calcularSubtotal(): double
+  + calcularFrete(): double
+  + calcularDesconto(): double
+  + calcularTotal(): double
+}
+
+class ItemCarrinho {
+  - produto: Produto
+  - quantidade: int
+  + calcularSubtotal(): double
+}
+
+class Produto {
+  - id: String
+  - nome: String
+  - preco: double
+  - pesoKg: double
+}
+
+interface FreteStrategy {
+  + calcular(carrinho: Carrinho): double
+}
+class FretePac
+class FreteSedex
+class RetiradaNaLoja
+class FreteGratis
+
+abstract class Cupom {
+  - codigo: String
+  + {abstract} calcularDesconto(subtotal: double): double
+}
+class CupomPercentual {
+  - percentual: double
+  + calcularDesconto(subtotal: double): double
+}
+class CupomValorFixo {
+  - valor: double
+  + calcularDesconto(subtotal: double): double
+}
+
+class FreteFactory {
+  + {static} criar(tipo: TipoFrete): FreteStrategy
+}
+enum TipoFrete {
+  PAC
+  SEDEX
+  RETIRADA
+  GRATIS
+}
+
+Carrinho "1" *-- "0..*" ItemCarrinho : composição
+ItemCarrinho "*" --> "1" Produto : associação
+Carrinho --> "0..1" FreteStrategy : usa
+Carrinho --> "0..1" Cupom : usa
+FreteStrategy <|.. FretePac
+FreteStrategy <|.. FreteSedex
+FreteStrategy <|.. RetiradaNaLoja
+FreteStrategy <|.. FreteGratis
+Cupom <|-- CupomPercentual
+Cupom <|-- CupomValorFixo
+FreteFactory ..> FreteStrategy : cria
+FreteFactory ..> TipoFrete
+@enduml

@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/** Contexto do padrão Strategy: delega o cálculo de frete à estratégia definida. */
 public class Carrinho {
 
     private final List<ItemCarrinho> itens = new ArrayList<>();
